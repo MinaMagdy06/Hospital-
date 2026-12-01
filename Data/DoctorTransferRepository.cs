@@ -98,8 +98,10 @@ public class DoctorTransferRepository
         Logger.Error("Doctor transfer transaction failed.", ex);
         if (ex.Number is 2601 or 2627)
             return new AppException("The receiving doctor already has an appointment at the same date and time." + rolledBack, ex);
-        if (ex.Number == 547)
+        if (ex.Number == 547 && ex.Message.Contains("FK_Users_Doctors"))
             return new AppException("This doctor is still linked to a user login account, so the doctor cannot be deleted." + rolledBack, ex);
+        if (ex.Number == 547)
+            return new AppException("The receiving doctor no longer exists or a related record blocked the change." + rolledBack, ex);
         return SqlErrorMapper.Map(ex);
     }
 }

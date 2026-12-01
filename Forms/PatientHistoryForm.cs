@@ -36,14 +36,6 @@ public partial class PatientHistoryForm : Form
         cmbStatus.SelectedIndex = 0;
         txtSearch.KeyDown += (_, e) => { if (e.KeyCode == Keys.Enter) LoadData(); };
         cmbGender.SelectedIndexChanged += (_, _) => { if (IsHandleCreated) LoadData(); };
-
-        // GUI controls bound to the BindingSource. They follow the selected row automatically.
-        lblName.DataBindings.Add("Text", bsPatients, "FullName", true, DataSourceUpdateMode.Never, "-");
-        lblDob.DataBindings.Add("Text", bsPatients, "DateOfBirth", true, DataSourceUpdateMode.Never, "-", "yyyy-MM-dd");
-        lblPhone.DataBindings.Add("Text", bsPatients, "Phone", true, DataSourceUpdateMode.Never, "-");
-        lblEmail.DataBindings.Add("Text", bsPatients, "Email", true, DataSourceUpdateMode.Never, "(no email)");      // NULL → text
-        lblAddress.DataBindings.Add("Text", bsPatients, "Address", true, DataSourceUpdateMode.Never, "(no address)");
-
         bsPatients.CurrentChanged += (_, _) => ShowVisitSummary();
         dgvPatients.DataBindingComplete += (_, _) => HideColumns();
         dgvAppointments.DataBindingComplete += (_, _) => HideColumns();
@@ -62,6 +54,7 @@ public partial class PatientHistoryForm : Form
             bsAppointments.DataSource = bsPatients;
             bsAppointments.DataMember = PatientHistoryRepository.PatientAppointmentsRelation;
             ApplyStatusFilter();
+            BindDetailLabels();
 
             dgvPatients.DataSource = bsPatients;
             dgvAppointments.DataSource = bsAppointments;
@@ -73,6 +66,21 @@ public partial class PatientHistoryForm : Form
             ShowVisitSummary();
         }
         catch (AppException ex) { MessageService.ShowError(ex.UserMessage); }
+    }
+
+    /// <summary>
+    /// Binds the detail labels to the BindingSource. They follow the selected row automatically.
+    /// Done once, only after bsPatients has a data source, because WinForms checks the
+    /// column names (FullName, Phone, ...) as soon as a binding is added.
+    /// </summary>
+    private void BindDetailLabels()
+    {
+        if (lblName.DataBindings.Count > 0) return;
+        lblName.DataBindings.Add("Text", bsPatients, "FullName", true, DataSourceUpdateMode.Never, "-");
+        lblDob.DataBindings.Add("Text", bsPatients, "DateOfBirth", true, DataSourceUpdateMode.Never, "-", "yyyy-MM-dd");
+        lblPhone.DataBindings.Add("Text", bsPatients, "Phone", true, DataSourceUpdateMode.Never, "-");
+        lblEmail.DataBindings.Add("Text", bsPatients, "Email", true, DataSourceUpdateMode.Never, "(no email)");       // NULL → text
+        lblAddress.DataBindings.Add("Text", bsPatients, "Address", true, DataSourceUpdateMode.Never, "(no address)");
     }
 
     private void HideColumns()

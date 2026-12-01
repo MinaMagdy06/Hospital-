@@ -23,6 +23,15 @@ public partial class DoctorTransferForm : BaseEditForm
         cmbTargetDoctor.DataSource = allDoctors.Where(x => x.Id != doctor.Id).ToList();
         cmbTargetDoctor.DisplayMember = "FullName";
         cmbTargetDoctor.ValueMember = "Id";
+    }
+
+    /// <summary>
+    /// Clear the selection after the form is loaded. WinForms selects the first item of a
+    /// data-bound ComboBox when the form is shown, so doing it in the constructor would not last.
+    /// </summary>
+    protected override void OnLoad(EventArgs e)
+    {
+        base.OnLoad(e);
         cmbTargetDoctor.SelectedIndex = -1;
     }
 

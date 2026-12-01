@@ -63,7 +63,9 @@ public class PatientHistoryRepository
             var appointments = dataSet.Tables[AppointmentsTable];
             patients.PrimaryKey = new[] { patients.Columns["PatientId"] };
             appointments.PrimaryKey = new[] { appointments.Columns["AppointmentId"] };
-            dataSet.Relations.Add(PatientAppointmentsRelation, patients.Columns["PatientId"], appointments.Columns["PatientId"]);
+            // createConstraints: false → the relation is used for navigation only. If another user adds a
+            // patient between the two Fill() calls, an unmatched appointment row cannot break the load.
+            dataSet.Relations.Add(PatientAppointmentsRelation, patients.Columns["PatientId"], appointments.Columns["PatientId"], false);
             return dataSet;
         }
         catch (SqlException ex) { throw SqlErrorMapper.Map(ex); }
