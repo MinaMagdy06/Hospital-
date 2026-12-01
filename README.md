@@ -99,7 +99,7 @@ Relationships: one department has many doctors. One doctor has many appointments
 | 4 | Full CRUD with `ExecuteNonQuery()` | Doctors, Departments and Appointments: Add / Edit / Delete (+ Cancel appointment). Patients: Add / Edit. Rows affected are checked in `Data/DoctorTransferRepository.cs` |
 | 5 | Parameterized SQL (`@Id`, `@Name`, ...) | Every query in `Data/`. No user input is joined into SQL text. New code uses typed parameters (`SqlDbType`) |
 | 6 | Search and filtering | Patients: text + gender. Doctors: text + department. Departments: text. Appointments: text + doctor + department + status + date range. Patient History: text + gender (SQL) and status (in memory). Reports: date range |
-| 7 | `SqlDataAdapter`, `Fill()`, `DataSet`, `DataTable`, disconnected data | `Data/PatientHistoryRepository.cs` (`GetHistoryDataSet`: two adapters, two DataTables, one `DataRelation`); used by `Forms/PatientHistoryForm.cs` |
+| 7 | `SqlDataAdapter`, `Fill()`, `DataSet`, `DataTable`, disconnected data | `Data/PatientHistoryRepository.cs` (`GetHistoryDataSet`: two adapters, two DataTables, one `DataRelation`); used by `Forms/PatientHistoryForm.cs`. Reports are shown through a `DataTable` (`Models/ReportResult.cs` → `ToDataTable`, used in `Forms/ReportsForm.cs`) |
 | 8 | Data binding, `BindingSource` | `Forms/PatientHistoryForm.cs`: master/detail `BindingSource`s, labels bound with `DataBindings.Add`, `BindingSource.Filter`, rebinding after each search. Combo boxes bound with `DataSource` / `DisplayMember` / `ValueMember` in the edit forms |
 | 9 | `DataGridView` | All list screens: select a row → Edit / Delete |
 | 10 | Refresh after changes | Each list screen calls `LoadData()` again after Add, Edit, Delete, Cancel and Transfer |

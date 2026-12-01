@@ -36,7 +36,7 @@ public partial class ReportsForm : Form
 
     private void ShowReport()
     {
-        grid.DataSource = _report.Rows.Select(row => _report.Columns.Select((column, index) => new { column, value = row[index] }).ToDictionary(x => x.column, x => x.value)).ToList();
+        grid.DataSource = _report.ToDataTable();   // DataTable as the grid's data source: one column per report column
         var type = cmbType.SelectedItem.ToString();
         var items = _report.Rows.Where(x => x.Length >= 2).Select(x => new ChartItem { Label = x[0], Value = double.TryParse(x[1], out var value) ? value : 0 }).ToList();
         chartBar.Visible = type is "Appointments by Department" or "Monthly Appointment Totals";

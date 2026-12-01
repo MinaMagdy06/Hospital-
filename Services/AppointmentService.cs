@@ -23,11 +23,15 @@ public class AppointmentService
     private int SaveAdd(Appointment item) { try { return _repository.Add(item); } catch (DuplicateRecordException ex) { throw new AppointmentConflictException(ex); } }
     private void Validate(Appointment item, bool editing)
     {
+        // The "not in the past" rules apply to new bookings and to a changed date/time only.
+        // Without this, a past appointment could never be edited, e.g. marked as Completed.
+        var original = editing ? _repository.GetById(item.Id) ?? throw new AppException("This appointment no longer exists. It may have been deleted by another user.") : null;
+        var slotChanged = original == null || original.AppointmentDate.Date != item.AppointmentDate.Date || original.AppointmentTime != item.AppointmentTime;
         var errors = new Dictionary<string, string>();
         if (item.PatientId <= 0) errors["Patient"] = "Patient is required.";
         if (item.DoctorId <= 0) errors["Doctor"] = "Doctor is required.";
-        if (item.AppointmentDate.Date < DateTime.Today) errors["Date"] = "Appointment date cannot be in the past.";
-        if (item.AppointmentDate.Date == DateTime.Today && item.AppointmentTime <= DateTime.Now.TimeOfDay) errors["Time"] = "Today's appointment time must be later than now.";
+        if (slotChanged && item.AppointmentDate.Date < DateTime.Today) errors["Date"] = "Appointment date cannot be in the past.";
+        if (slotChanged && item.AppointmentDate.Date == DateTime.Today && item.AppointmentTime <= DateTime.Now.TimeOfDay) errors["Time"] = "Today's appointment time must be later than now.";
         if (!TimeSlots.All.Contains(item.AppointmentTime)) errors["Time"] = "Select an allowed time slot.";
         if (string.IsNullOrWhiteSpace(item.Reason) || item.Reason.Trim().Length > 200) errors["Reason"] = "Reason is required and cannot exceed 200 characters.";
         if (editing && item.Status != AppointmentStatus.Scheduled && item.Status != AppointmentStatus.Completed && item.Status != AppointmentStatus.Cancelled) errors["Status"] = "Invalid appointment status.";

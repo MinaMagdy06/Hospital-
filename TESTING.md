@@ -21,6 +21,8 @@ Tick each box when the result is correct.
 - [ ] **C2. Update.** Select `Neurology`, press **Edit**, change the description and press **Save**. The grid shows the new value.
 - [ ] **C3. Delete.** Select `Neurology` and press **Delete**, then **Yes**. It disappears from the grid.
 - [ ] **C4.** Repeat C1–C3 for a doctor and for an appointment.
+- [ ] **C4a.** Add two new doctors and leave **Email empty** for both. Both are saved (no "already exists" error).
+- [ ] **C4b.** Appointments → edit the past appointment **"Fever in child"** (Dr. Mona Samir) → set Status to `Completed` → Save. It is saved. Changing the date of an appointment to a past date is still rejected.
 - [ ] **C5.** Add a patient, then edit the patient. The grid refreshes after each step.
 - [ ] **C6. Persistence.** Close the application and open it again. The changes are still there.
 
@@ -85,7 +87,7 @@ GROUP BY d.FullName ORDER BY d.FullName;
 ## I. Reports and charts
 
 - [ ] **I1.** The Dashboard charts match the data (for example, appointments per department).
-- [ ] **I2.** **Reports** → each of the 6 report types shows data. A date range changes the results. CSV export and print preview work.
+- [ ] **I2.** **Reports** → each of the 6 report types shows data with named columns (for example Doctor Workload: Doctor, Department, Total, Scheduled, Completed, Cancelled). A date range changes the results. CSV export and print preview work.
 - [ ] **I3.** After H1, the Dashboard and the "Doctor Workload" report show the new numbers.
 
 ## J. Roles
