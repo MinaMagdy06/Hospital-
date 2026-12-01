@@ -6,7 +6,7 @@ partial class MainDashboardForm
     private Panel pnlSidebar, pnlContent, pnlSpacer;
     private FlowLayoutPanel buttons;
     private Label lblHeader, lblContent;
-    private Button btnDashboard, btnPatients, btnDoctors, btnDepartments, btnAppointments, btnReports, btnConnection, btnLogout;
+    private Button btnDashboard, btnPatients, btnDoctors, btnDepartments, btnAppointments, btnPatientHistory, btnReports, btnConnection, btnLogout;
 
     protected override void Dispose(bool disposing) { if (disposing) components?.Dispose(); base.Dispose(disposing); }
 
@@ -22,6 +22,7 @@ partial class MainDashboardForm
         btnDoctors = new Button();
         btnDepartments = new Button();
         btnAppointments = new Button();
+        btnPatientHistory = new Button();
         btnReports = new Button();
         btnConnection = new Button();
         btnLogout = new Button();
@@ -78,6 +79,16 @@ partial class MainDashboardForm
         btnAppointments.ForeColor = Color.White;
         btnAppointments.TextAlign = ContentAlignment.MiddleLeft;
         //
+        // btnPatientHistory
+        //
+        btnPatientHistory.Name = "btnPatientHistory";
+        btnPatientHistory.Text = "Patient History";
+        btnPatientHistory.Width = 180;
+        btnPatientHistory.Height = 40;
+        btnPatientHistory.FlatStyle = FlatStyle.Flat;
+        btnPatientHistory.ForeColor = Color.White;
+        btnPatientHistory.TextAlign = ContentAlignment.MiddleLeft;
+        //
         // btnReports
         //
         btnReports.Name = "btnReports";
@@ -128,6 +139,7 @@ partial class MainDashboardForm
         buttons.Controls.Add(btnDoctors);
         buttons.Controls.Add(btnDepartments);
         buttons.Controls.Add(btnAppointments);
+        buttons.Controls.Add(btnPatientHistory);
         buttons.Controls.Add(btnReports);
         buttons.Controls.Add(pnlSpacer);
         buttons.Controls.Add(btnConnection);

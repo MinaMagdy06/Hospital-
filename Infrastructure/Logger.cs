@@ -19,8 +19,10 @@ public static class Logger
             lock (Sync)
                 File.AppendAllText(path, $"{DateTime.Now:yyyy-MM-dd HH:mm:ss} [{level}] {message}{details}{Environment.NewLine}");
         }
-        catch
+        catch (Exception logError)
         {
+            // Logging must never crash the application, but the problem is still reported to the debugger output.
+            System.Diagnostics.Debug.WriteLine($"Logger could not write to the log file: {logError.Message}");
         }
     }
 }

@@ -9,7 +9,7 @@ partial class DoctorForm
     private ComboBox cmbDepartment;
     private DataGridView dgvDoctors;
     private Label lblStatus;
-    private Button btnSearch, btnClear, btnAdd, btnEdit, btnDelete;
+    private Button btnSearch, btnClear, btnAdd, btnEdit, btnDelete, btnTransfer;
 
     protected override void Dispose(bool disposing) { if (disposing) components?.Dispose(); base.Dispose(disposing); }
 
@@ -25,6 +25,7 @@ partial class DoctorForm
         btnAdd = new Button();
         btnEdit = new Button();
         btnDelete = new Button();
+        btnTransfer = new Button();
         top = new TableLayoutPanel();
         bottom = new FlowLayoutPanel();
         //
@@ -78,6 +79,13 @@ partial class DoctorForm
         btnDelete.Text = "Delete";
         btnDelete.Click += btnDelete_Click;
         //
+        // btnTransfer
+        //
+        btnTransfer.Name = "btnTransfer";
+        btnTransfer.Text = "Transfer && Remove";
+        btnTransfer.AutoSize = true;
+        btnTransfer.Click += btnTransfer_Click;
+        //
         // top
         //
         top.Name = "top";
@@ -101,6 +109,7 @@ partial class DoctorForm
         bottom.Controls.Add(btnAdd);
         bottom.Controls.Add(btnEdit);
         bottom.Controls.Add(btnDelete);
+        bottom.Controls.Add(btnTransfer);
         bottom.Controls.Add(lblStatus);
         //
         // DoctorForm
